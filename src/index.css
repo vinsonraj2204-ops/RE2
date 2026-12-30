@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --color-land-950: #06231a;
+  --color-land-900: #0a3527;
+  --color-land-800: #0e4a35;
+  --color-land-700: #14603f;
+  --color-land-600: #1c7a4c;
+  --color-land-500: #2b9660;
+  --color-land-100: #dcebe4;
+
+  --color-gold-300: #ead9ac;
+  --color-gold-400: #d9bd7e;
+  --color-gold-500: #c8a253;
+  --color-gold-600: #a9863f;
+
+  --color-ivory: #faf7f0;
+  --color-ivory-2: #f2ecdf;
+  --color-earth-100: #efe8db;
+  --color-earth-200: #e3d9c6;
+  --color-earth-400: #a99a80;
+  --color-earth-600: #6f6350;
+
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-card: 0 18px 40px -18px rgba(6, 35, 26, 0.35);
+  --shadow-lift: 0 30px 60px -24px rgba(6, 35, 26, 0.5);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-ivory);
+  color: var(--color-land-950);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold-400);
+  color: var(--color-land-950);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Shared form control styling */
+.input {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid var(--color-earth-200);
+  background: #fff;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--color-land-950);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.input::placeholder {
+  color: var(--color-earth-400);
+}
+.input:focus {
+  border-color: var(--color-gold-500);
+  box-shadow: 0 0 0 3px rgba(200, 162, 83, 0.18);
+}
+
+/* Thin elegant scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gold-500) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-gold-500);
+  border-radius: 999px;
+}
+
+/* Gold hairline utility used across premium surfaces */
+.gold-hairline {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold-500),
+    transparent
+  );
+  height: 1px;
+}
+
+.glass {
+  background: rgba(250, 247, 240, 0.82);
+  backdrop-filter: blur(14px);
+}
+
+.glass-dark {
+  background: rgba(6, 35, 26, 0.55);
+  backdrop-filter: blur(14px);
+}
+
+/* Marquee for the rotating discovery strip */
+@keyframes landora-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: landora-marquee 36s linear infinite;
+}
+
+@keyframes landora-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--color-earth-100) 40%,
+    var(--color-ivory-2) 50%,
+    var(--color-earth-100) 60%
+  );
+  background-size: 200% 100%;
+  animation: landora-shimmer 1.4s ease infinite;
+}
+
+/* Focus visibility for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
